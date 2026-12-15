@@ -6,6 +6,10 @@ describe('calculerFrais', () => {
     expect(calculerFrais(30)).toBe(4.9)
   })
 
+  it('facture 4,90 € pour un panier de 49,99 €', () => {
+    expect(calculerFrais(49.99)).toBe(4.9)
+  })
+
   it('offre la livraison à partir de 50 €', () => {
     expect(calculerFrais(50)).toBe(0)
     expect(calculerFrais(120)).toBe(0)
@@ -21,10 +25,10 @@ describe('livraison express', () => {
     expect(calculerFrais(30, true)).toBe(9.9)
     expect(calculerFrais(80, true)).toBe(9.9)
   })
+})
 
 describe('calculerFraisRetrait', () => {
   it('ne facture rien pour un retrait en magasin', () => {
     expect(calculerFraisRetrait()).toBe(0)
   })
-})
 })
